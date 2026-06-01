@@ -1,49 +1,62 @@
 # zen-homepage-mode
 
-Кастомная страница новой вкладки (new tab / homepage) в стиле современного Табло Яндекс.Браузера — для **Zen** и **Firefox**. Открывается по `Cmd+T` (macOS) / `Ctrl+T` (Windows · Linux).
+Кастомная страница новой вкладки (new tab / homepage) в стиле современного Табло Яндекс.Браузера — для **Zen**, **Firefox** и **Chrome**. Открывается по `Cmd+T` (macOS) / `Ctrl+T` (Windows · Linux).
 
 🔗 **Демо:** https://demureiskander.github.io/zen-homepage-mode/
 
-![HTML](https://img.shields.io/badge/HTML%2BCSS%2BJS-один%20файл-orange) ![no-tracking](https://img.shields.io/badge/трекеров-0-brightgreen)
+![one-file](https://img.shields.io/badge/HTML%2BCSS%2BJS-один%20файл-orange) ![no-tracking](https://img.shields.io/badge/трекеров-0-brightgreen) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 ---
 
 ## ⚡ Быстрый старт
 
-Самый простой способ — использовать готовую страницу и подключить её как новую вкладку. Не нужно ничего собирать.
-
-1. Установите расширение **New Tab Override** (для Firefox; работает и в Zen):
-   https://addons.mozilla.org/firefox/addon/new-tab-override/
-2. Откройте настройки расширения → **Option** → выберите **custom URL**.
-3. В поле **URL** вставьте:
+1. Ваш адрес страницы (скопируйте):
    ```
    https://demureiskander.github.io/zen-homepage-mode/
    ```
-4. **Только для Zen** — обязательный шаг (иначе не сработает): откройте `about:config`,
-   найдите `zen.urlbar.replace-newtab` и переключите в **`false`**.
-5. Откройте новую вкладку: `Cmd+T` (Mac) или `Ctrl+T` (Windows/Linux). Готово.
+2. Дальше выберите свой браузер и перейдите в его раздел:
 
-> Хотите свою копию? Сделайте **Fork** репозитория → **Settings → Pages → ветка `main`** →
-> получите личный адрес `https://<ваш-логин>.github.io/zen-homepage-mode/` и используйте его в шаге 3.
+   - 🌀 **Zen** → [инструкция](#-zen-browser)
+   - 🦊 **Firefox** → [инструкция](#-firefox)
+   - 🟡 **Google Chrome** → [инструкция](#-google-chrome)
+
+> Хотите свою копию (со своими настройками по умолчанию)? Сделайте **Fork** репозитория →
+> **Settings → Pages → ветка `main`** → используйте полученный адрес `https://<ваш-логин>.github.io/zen-homepage-mode/`.
 
 ---
 
-## 🦊 Firefox — пошагово
+## 🌀 Zen Browser
+
+Zen основан на Firefox, поэтому расширение то же — **но есть один обязательный шаг.**
+
+1. Установите расширение [New Tab Override](https://addons.mozilla.org/firefox/addon/new-tab-override/).
+2. `about:addons` → **New Tab Override** → **Параметры** → **Option** = `custom URL` → в поле **URL** вставьте адрес из быстрого старта.
+3. **Обязательно для Zen:** откройте `about:config`, найдите **`zen.urlbar.replace-newtab`** и переключите в **`false`**. Без этого Zen показывает адресную строку вместо страницы.
+4. Откройте новую вкладку: **`Cmd+T`** (macOS) или **`Ctrl+T`** (Windows/Linux).
+5. Если открывается старый экран — перезапустите Zen и попробуйте снова.
+
+*Запрос доступа к `soeren-hentzschel.at` (новостная лента расширения) можно отклонить — он не нужен.*
+
+## 🦊 Firefox
 
 1. Установите [New Tab Override](https://addons.mozilla.org/firefox/addon/new-tab-override/).
 2. `about:addons` → **New Tab Override** → **Параметры**.
-3. **Option** = `custom URL`, в **URL** вставьте адрес демо (или свой GitHub Pages).
-4. Запрос доступа к `soeren-hentzschel.at` (новостная лента расширения) можно **отклонить** — он не нужен.
-5. Новая вкладка: **`Ctrl+T`** (Windows/Linux) или **`Cmd+T`** (macOS).
+3. **Option** = `custom URL`, в поле **URL** вставьте адрес из быстрого старта.
+4. Откройте новую вкладку: **`Ctrl+T`** (Windows/Linux) или **`Cmd+T`** (macOS).
 
-## 🌀 Zen Browser — пошагово
+*Запрос доступа к `soeren-hentzschel.at` можно отклонить.*
 
-Zen основан на Firefox, поэтому расширение то же, **но есть один обязательный шаг.**
+## 🟡 Google Chrome
 
-1. Установите [New Tab Override](https://addons.mozilla.org/firefox/addon/new-tab-override/) и задайте `custom URL` (как в шагах выше).
-2. **Важно:** по умолчанию Zen перехватывает новую вкладку и показывает адресную строку вместо страницы. Откройте `about:config` → найдите **`zen.urlbar.replace-newtab`** → поставьте **`false`**.
-3. Новая вкладка: **`Cmd+T`** (macOS) или **`Ctrl+T`** (Windows/Linux).
-4. Если всё ещё открывается старый экран — перезапустите Zen и попробуйте снова.
+В Chrome нет «New Tab Override», но есть аналог.
+
+1. Установите расширение [**Custom New Tab URL**](https://chromewebstore.google.com/detail/custom-new-tab-url/mmjbdbjnoablegbkcklggeknkfcjkjia) из Chrome Web Store.
+2. Нажмите на иконку расширения (или `chrome://extensions` → **Custom New Tab URL** → **Подробнее → Параметры расширения**).
+3. В поле URL вставьте адрес из быстрого старта и сохраните.
+4. Откройте новую вкладку: **`Ctrl+T`** (Windows/Linux) или **`Cmd+T`** (macOS).
+
+> Примечание: при использовании размещённого адреса (GitHub Pages) ничего больше не нужно.
+> Если будете указывать **локальный файл** (`file://`), в `chrome://extensions` у расширения включите **«Разрешить доступ к URL файлов»** (требуется с Chrome 118+). В режиме инкогнито Chrome не даёт переопределять новую вкладку.
 
 ---
 
@@ -75,7 +88,7 @@ Zen основан на Firefox, поэтому расширение то же, 
 ## 🔒 Приватность и безопасность
 
 - Жёсткий **Content-Security-Policy**: `default-src 'none'`, `connect-src 'none'` — страница **никуда не отправляет данные** и не подключает сторонние скрипты.
-- Единственные внешние запросы — загрузка иконок сайтов с `icons.duckduckgo.com` (можно отключить в настройках, тогда полностью офлайн).
+- Единственные внешние запросы — загрузка иконок сайтов с `icons.duckduckgo.com` (отключается в настройках → полностью офлайн).
 - Все настройки и заметки хранятся только локально в браузере (`localStorage`). Никаких аккаунтов и облака.
 - Пользовательский ввод выводится безопасно (`textContent`), ссылки валидируются (`http`/`https`) — защита от XSS.
 
@@ -83,12 +96,14 @@ Zen основан на Firefox, поэтому расширение то же, 
 
 ## 🛠 Технически
 
-Один самодостаточный файл `index.html`, внутри — HTML + CSS + ванильный JavaScript (без фреймворков) и WebGL-шейдеры для фонов. Зависимостей и сборки нет. GitHub помечает репозиторий как «HTML 100%», потому что всё лежит в одном `.html`-файле.
+Один самодостаточный файл `index.html`, внутри — HTML + CSS + ванильный JavaScript (без фреймворков) и WebGL-шейдеры для фонов. Зависимостей и сборки нет. GitHub помечает репозиторий как «HTML 100%», потому что весь код лежит в одном `.html`-файле.
 
 ## 🎨 Кастомизация
 
-Большинство настроек меняется прямо на странице (шестерёнка справа сверху). Для более глубоких правок редактируйте `index.html` — стили в `<style>`, логика в `<script>`.
+Большинство настроек меняется прямо на странице (шестерёнка справа сверху). Для глубоких правок редактируйте `index.html` — стили в `<style>`, логика в `<script>`.
 
 ---
 
-*Сделано для личного использования; делитесь свободно.*
+## 📄 Лицензия
+
+[Apache License 2.0](LICENSE) © 2026 Demure Iskander. Свободно используйте, изменяйте и распространяйте с сохранением уведомления о лицензии.
